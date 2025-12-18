@@ -56,6 +56,10 @@ server.get("/logout",authobj.logout)
 server.post("/reset-password",authobj.forgotpassword)
 
 
-server.listen(3200,()=>{
-    console.log("server is running on localhost:3200")
-})
+const port = process.env.PORT || 3200;
+
+server.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+});
+
+
