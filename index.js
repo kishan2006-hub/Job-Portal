@@ -54,12 +54,15 @@ server.post("/login",authobj.postlogin)
 server.get("/logout",authobj.logout)
 
 server.post("/reset-password",authobj.forgotpassword)
-
+server.get("/healthz",(req,res)=>{
+          res.status(200).send("OK")       
+        })
 
 const port = process.env.PORT || 3200;
 
 server.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
+
 
 
